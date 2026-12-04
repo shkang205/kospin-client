@@ -14,7 +14,7 @@ import Loading from "./components/Loading";
 const UploadPage = lazy(() => import("./pages/UploadPage"));
 const MyPage = lazy(() => import("./pages/MyPage"));
 const AdminPage = lazy(() => import("./pages/AdminPage"));
-import { AuthCallbackPage, LoginPage, RegisterPage } from "./pages/AuthPages";
+import { AuthCallbackPage, LoginPage, RegisterPage, WelcomePage } from "./pages/AuthPages";
 import { CollectionPage, NotFound, RunnerPage } from "./pages/PublicPages";
 
 const queryClient = new QueryClient({ defaultOptions: { queries: { staleTime: 60_000, retry: 1, refetchOnWindowFocus: false } } });
@@ -35,6 +35,7 @@ export default function App() {
               <Route path="/login" element={<LoginPage />} />
               <Route path="/register" element={<RegisterPage />} />
               <Route path="/auth/callback" element={<AuthCallbackPage />} />
+              <Route path="/welcome" element={<ProtectedRoute allowIncomplete><WelcomePage /></ProtectedRoute>} />
               <Route path="/upload" element={<ProtectedRoute><UploadPage /></ProtectedRoute>} />
               <Route path="/courses/:id/edit" element={<ProtectedRoute><UploadPage /></ProtectedRoute>} />
               <Route path="/me" element={<ProtectedRoute><MyPage /></ProtectedRoute>} />

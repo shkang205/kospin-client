@@ -87,6 +87,7 @@ export const usersApi = {
   providers: () =>
     data<Record<"email" | "google" | "naver" | "kakao" | "dev", { provider: string; enabled: boolean }>>(api.get("/api/auth/providers")),
   devUsers: () => data<{ id: string; name: string; userType: string; token: string }[]>(api.get("/api/auth/dev-users")),
+  completeOnboarding: (body: { name: string; bio: string }) => data<{ user: AppUser }>(api.post("/api/users/onboarding", body)),
   updateProfile: (body: Partial<Pick<AppUser, "name" | "avatar" | "bio">>) => data<{ user: AppUser }>(api.put("/api/users/profile", body)),
   deactivate: () => api.delete("/api/users/account"),
   all: () => data<{ users: AppUser[] }>(api.get("/api/users/all")),

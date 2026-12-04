@@ -18,6 +18,8 @@ export interface AppUser {
   provider: string;
   userType: UserType;
   isActive: boolean;
+  /** 첫 로그인 프로필 설정을 마쳤는지 (false일 때만 /welcome으로 안내) */
+  onboarded?: boolean;
   createdAt: string;
   updatedAt: string;
 }

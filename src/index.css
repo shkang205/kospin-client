@@ -310,3 +310,6 @@ span.chip { cursor: default; }
   .table { display: block; overflow-x: auto; }
 }
 .Toastify__toast { font-family: inherit; border-radius: 12px; }
+
+/* 첫 로그인 프로필 설정 */
+.welcome__avatar { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; align-self: center; border: 3px solid #fff; box-shadow: var(--shadow); }
