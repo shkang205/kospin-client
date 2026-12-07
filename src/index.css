@@ -313,3 +313,6 @@ span.chip { cursor: default; }
 
 /* 첫 로그인 프로필 설정 */
 .welcome__avatar { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; align-self: center; border: 3px solid #fff; box-shadow: var(--shadow); }
+.privacy h2 { font-size: 1.05rem; margin: 0.5rem 0 0; }
+.privacy ul { margin: 0; padding-left: 1.2rem; display: flex; flex-direction: column; gap: 0.3rem; }
+.privacy p { margin: 0; line-height: 1.6; }

@@ -1,5 +1,5 @@
 import { lazy, Suspense } from "react";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Link, Route, Routes } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -15,7 +15,7 @@ const UploadPage = lazy(() => import("./pages/UploadPage"));
 const MyPage = lazy(() => import("./pages/MyPage"));
 const AdminPage = lazy(() => import("./pages/AdminPage"));
 import { AuthCallbackPage, LoginPage, RegisterPage, WelcomePage } from "./pages/AuthPages";
-import { CollectionPage, NotFound, RunnerPage } from "./pages/PublicPages";
+import { CollectionPage, NotFound, PrivacyPage, RunnerPage } from "./pages/PublicPages";
 
 const queryClient = new QueryClient({ defaultOptions: { queries: { staleTime: 60_000, retry: 1, refetchOnWindowFocus: false } } });
 
@@ -32,6 +32,7 @@ export default function App() {
               <Route path="/courses/:id" element={<CourseDetailPage />} />
               <Route path="/collections/:id" element={<CollectionPage />} />
               <Route path="/runners/:id" element={<RunnerPage />} />
+              <Route path="/privacy" element={<PrivacyPage />} />
               <Route path="/login" element={<LoginPage />} />
               <Route path="/register" element={<RegisterPage />} />
               <Route path="/auth/callback" element={<AuthCallbackPage />} />
@@ -44,7 +45,7 @@ export default function App() {
             </Routes>
             </Suspense>
           </main>
-          <footer className="footer">코스핀 · 실전웹서비스 개발 2026-2 · 지도 데이터 © 카카오 / OpenStreetMap</footer>
+          <footer className="footer">코스핀 · 실전웹서비스 개발 2026-2 · 지도 데이터 © 카카오 / OpenStreetMap · <Link to="/privacy">개인정보처리방침</Link></footer>
           <ToastContainer position="bottom-center" autoClose={2500} newestOnTop theme="colored" />
         </AuthProvider>
       </BrowserRouter>
